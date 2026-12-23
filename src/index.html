@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pegceptron: an AI made of falling marbles</title>
+<meta name="description" content="Draw an ice cream, fish, house or umbrella. Marbles fall from your drawing through trained pegs and vote on what it is.">
+<style>
+/*FONT*/
+:root{--ink:#2b1638;--sun:#ffc93c;--paper:#fff3d1;--line:#2b163833}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 17px/1.45 Fredoka,ui-rounded,"Trebuchet MS",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 52px;align-items:start}
+header{grid-column:1;padding-top:12px}
+h1{font-size:clamp(38px,5vw,60px);line-height:1;margin:0 0 14px;letter-spacing:-.02em;font-weight:600}
+p{margin:0 0 14px;max-width:44ch}
+.stage{grid-column:2;grid-row:1/span 3}
+canvas{display:block;border-radius:22px;touch-action:none;cursor:crosshair}
+canvas.move{cursor:grab}
+#say{font-size:26px;font-weight:600;line-height:1.2;min-height:64px;margin:0 0 6px;max-width:none}
+#say small{display:block;font-size:16px;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+button{font:inherit;color:var(--ink);background:var(--paper);border:0;border-radius:12px;padding:11px 16px;cursor:pointer;min-height:46px}
+button:hover{background:#fff}
+button.go{background:var(--ink);color:var(--sun);font-weight:600;padding:11px 22px}
+button.go:hover{background:#432358}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lab{border-top:2px solid var(--line);padding-top:16px}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;max-width:400px;accent-color:var(--ink);height:32px;margin:0;display:block}
+#stage,#test-out{font-size:16px;margin-bottom:16px;min-height:1.45em}
+a{color:inherit}
+footer{font-size:15px;grid-column:1/-1;padding-top:14px}
+footer p{max-width:80ch}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);padding:16px 14px 32px}header,.stage,.talk,.lab{grid-column:1;grid-row:auto}header{padding-top:0}header p{margin-bottom:6px}h1{margin-bottom:8px}.stage{margin:0 auto}#say{min-height:58px;font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Pegceptron</h1>
+<p>An AI made of falling marbles. Draw an ice cream, a fish, a house or an umbrella. Marbles fall from your lines, bounce through the pegs and vote.</p>
+</header>
+<div class="stage"><canvas id="c" aria-label="Marble board. Draw in the upper part."></canvas></div>
+<section class="talk">
+<p id="say" aria-live="polite"></p>
+<div class="row"><button class="go" id="drop">Drop the marbles</button><button id="some">Use someone’s doodle</button><button id="clear">Clear</button></div>
+</section>
+<section class="lab">
+<label for="train">Training</label>
+<input type="range" id="train" min="0" step="1">
+<p id="stage"></p>
+<div class="row"><button id="map" aria-pressed="false">Show what each spot votes for</button><button id="move" aria-pressed="false">Move pegs by hand</button><button id="sound" aria-pressed="false">Sound</button></div>
+<div class="row" style="margin-bottom:8px"><button id="test">Test these pegs on 400 doodles</button></div>
+<p id="test-out" aria-live="polite"></p>
+</section>
+<footer>
+<p>All this AI knows is where its pegs are and which answer each slot counts for. Marbles bounce off pegs and walls but pass by each other. Doodles come from the <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw! dataset</a> by Google (CC BY 4.0), and the ones here were kept out of training. <a href="https://github.com/AyazAI/pegceptron">Code on GitHub</a>.</p>
+</footer>
+</main>
+<script type="module">
+/*CODE*/
+</script>
+</body>
+</html>
